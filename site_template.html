@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bay Area seismic hazards and affordable housing</title>
+<style>
+:root{color-scheme:light}body{margin:0;background:#fff;color:#14283c;font:17px/1.65 system-ui,sans-serif}
+nav{position:sticky;top:0;z-index:9;background:#14283c;padding:10px 20px}nav a{color:#fff;margin-right:18px}
+header,section,footer{max-width:900px;margin:auto;padding:36px 20px}
+h1,h2{font-family:Georgia,serif;line-height:1.2}h1{font-size:clamp(2rem,5vw,3.2rem)}
+iframe{width:100%;height:600px;border:1px solid #ccd}figcaption{font-size:14px;color:#52677d}figure{margin:20px 0}
+aside{border-left:4px solid #e8710a;padding-left:16px}.t{overflow-x:auto}table{border-collapse:collapse;width:100%}
+td,th{border-bottom:1px solid #ccd;padding:6px;text-align:left}
+</style>
+<nav><a href="#methods">Methods</a><a href="#time">Over time</a><a href="#distance">Distance</a><a href="#county">Counties</a><a href="#finding">Finding</a></nav>
+<header><h1>How exposed is the Bay Area’s affordable housing to earthquake hazards?</h1>
+<p>Aalini Jain, Katie Chang, Erin Pan and Anastasiia Shkatulova. CP101, Introduction to Urban Data Analytics.</p>
+<p><b>{{NEAR}}</b> of mapped tax-credit housing sites are within 1 km of a fault rupture zone, while <b>{{LIQ}}</b> sit in a mapped liquefaction zone. Looking only at faults misses much of the picture.</p></header>
+<section id="methods"><h2>Data, choices and gaps</h2>
+<p>Housing comes from CTCAC (state tax credit projects), rupture zones from Alquist-Priolo maps, and liquefaction zones from the California Geological Survey.</p>
+<ul><li><b>Unit of analysis:</b> one point per project. A county share of land would be simpler, but says nothing about where homes are.</li>
+<li><b>Distance:</b> straight line to the nearest zone edge in California Albers (EPSG:3310). Degrees of latitude and longitude would distort distances.</li>
+<li><b>1 km threshold:</b> a screening choice, not a safety line. At 0.5 km the share is {{HALF}}; at 2 km it is {{TWO}}.</li></ul>
+<h3>Missing data</h3>
+<p>{{MISS}} of {{TOTAL}} projects have no geocoded address and are left off both maps. We could place them at census tract centroids, but that can shift a site across a hazard boundary. {{NOYEAR}} projects lack a usable placed-in-service year and are left out of the timeline. Missing rates differ by county (see the table), so county comparisons carry extra uncertainty.</p></section>
+<section id="time"><h2>Has new housing kept away from faults?</h2>
+<figure><iframe src="maps/timeline.html" title="Animated map of housing by year" loading="lazy"></iframe>
+<figcaption>Figure 1. Sites by year placed in service. Larger dots are new in the selected year. Orange sites are within 1 km of a fault zone.</figcaption></figure>
+<p>Sites near fault zones keep appearing across the period, so proximity is not only a legacy of older buildings. The map is here to show where and when they were added.</p>
+<aside><b>What this doesn’t tell us:</b> whether a building was retrofitted, or how it was engineered.<br><b>Next question:</b> are newer near-fault projects built to a different standard?</aside></section>
+<section id="distance"><h2>How much does the answer depend on distance?</h2>
+<figure><iframe src="maps/distance.html" title="Animated map of distance to fault zones" loading="lazy"></iframe>
+<figcaption>Figure 2. Press Play to widen the distance from fault zones. Purple areas are liquefaction zones; toggle layers at top right.</figcaption></figure>
+<p>Fault rupture is a narrow hazard, so the count depends heavily on the cutoff. Liquefaction covers different ground, including bayside areas away from mapped faults.</p>
+<aside><b>What this doesn’t tell us:</b> how hard the ground would shake, or the chance of damage. Unmapped or unevaluated land is not proven safe.<br><b>Next question:</b> which sites face more than one hazard?</aside></section>
+<section id="county"><h2>The hazard differs by county</h2>
+<div class="t"><table><tr><th>County<th>Sites mapped<th>Within 1 km of fault zone<th>In liquefaction zone<th>Projects not mapped{{ROWS}}</table></div>
+<p>Read the two hazard columns together: a county with few sites near faults can still have many on liquefiable ground. “No data” means the layer shows no liquefaction zone at any mapped site, possibly because the area has not been evaluated. It does not mean no hazard, and it makes the {{LIQ}} regional figure uncertain.</p></section>
+<section id="finding"><h2>Finding</h2><p>Screening affordable housing by fault distance alone would overlook liquefaction. Preparedness planning should check both, site by site. These results show location, not building vulnerability or household income at each site.</p></section>
+<footer><p><a href="https://github.com/katiezchang/CP101">Code and data on GitHub</a>. Rebuild with <code>pip install -r requirements.txt</code> and <code>python build_site.py</code>.</p></footer></html>
