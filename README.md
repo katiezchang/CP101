@@ -1,5 +1,5 @@
 # Bay Area seismic hazards and affordable housing (CP101, Group 2)
-# Erin Pan, Katie Chang, Aalini Jain, Anastasiia Shkatulova
+Erin Pan, Katie Chang, Aalini Jain, Anastasiia Shkatulova
 
 **Research question:** Do lower-income census tracts and affordable housing face greater exposure to mapped seismic hazards in the San Francisco Bay Area?
 
