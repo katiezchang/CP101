@@ -33,9 +33,8 @@ sites = [[round(r.lat, 5), round(r.lon, 5), str(r["Project Name"]).replace("<", 
 
 def make(name, mode, lo, hi, step):
     m = folium.Map([37.85, -122.2], zoom_start=9, tiles="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", attr="Esri", prefer_canvas=True)
-    if mode == "dist":
-        folium.GeoJson(geo(liq, 80), name="Liquefaction zones", style_function=lambda _: {
-            "color": "#8a63b8", "weight": 0, "fillOpacity": .35}).add_to(m)
+    folium.GeoJson(geo(liq, 80), name="Liquefaction zones", style_function=lambda _: {
+        "color": "#8a63b8", "weight": 0, "fillOpacity": .35}).add_to(m)
     folium.GeoJson(geo(faults, 30), name="Alquist-Priolo fault zones", style_function=lambda _: {
         "color": "#de431c", "weight": 1, "fillOpacity": .35}).add_to(m)
     folium.LayerControl(collapsed=False).add_to(m)
@@ -46,29 +45,27 @@ padding:10px;border-radius:6px;font:14px system-ui;box-shadow:0 1px 6px #0004">
 <div>Orange: highlighted site. Blue: other site. Red-orange areas: fault zones.</div></div>""".replace(
         "LO", str(lo)).replace("STEP", str(step)).replace("HI", str(hi)).replace("LABEL", mode)
     js = """window.addEventListener('load',function(){
-var S=DATA, mode='MODE', el=id=>document.getElementById(id), rng=el('rng'), timer;
+var S=DATA, el=id=>document.getElementById(id), rng=el('rng'), timer;
 var dots=S.map(r=>L.circleMarker([r[0],r[1]],{weight:0}).bindTooltip(
  r[2]+'<br>'+r[3]+' low-income units<br>'+(r[4]||'Year missing')+'<br>'+r[5].toFixed(2)+' km from a fault zone'));
 function draw(){var v=+rng.value,n=0,k=0,u=0;
  S.forEach((r,i)=>{var p=dots[i];
-  if(mode=='year' && !(r[4]&&r[4]<=v)){p.remove();return}
-  var hot=r[5]<=(mode=='year'?1:v); n++; if(hot){k++;u+=r[3]}
+    var hot=r[5]<=v; n++; if(hot){k++;u+=r[3]}
   p.addTo(MAP).setStyle({fillColor:hot?'#e69f00':'#56b4e9',fillOpacity:hot?.95:.45});
-  p.setRadius(mode=='year'&&r[4]==v?8:4)});
- el('out').textContent=mode=='year'
-  ? 'Through '+v+': '+n+' sites, '+k+' within 1 km'
-  : 'Within '+v.toFixed(2)+' km: '+k+' of '+n+' sites, '+u.toLocaleString()+' units'}
+  p.setRadius(4)});
+ el('out').textContent='Within '+v.toFixed(2)+' km: '+k+' of '+n+' sites, '+u.toLocaleString()+' units'}
 function stop(){clearInterval(timer);timer=null;el('play').textContent='Play'}
 el('play').onclick=()=>{if(timer)return stop(); if(+rng.value>=+rng.max)rng.value=rng.min; draw();
  el('play').textContent='Pause';
  timer=setInterval(()=>{rng.stepUp();draw();if(+rng.value>=+rng.max)stop()},450)};
 rng.oninput=()=>{stop();draw()}; draw()});""".replace("DATA", json.dumps(sites)).replace(
-        "MODE", mode).replace("MAP", m.get_name())
+        "MAP", m.get_name())
     m.get_root().html.add_child(Element(ui))
     m.get_root().script.add_child(Element(js))
     m.save(DOCS / "maps" / name)
 
-make("timeline.html", "year", 1990, int(located_sites.year_placed.max()), 1)
+# Map 1 is exported by notebooks/Final_Report.ipynb
+(DOCS / "maps/prices.html").write_bytes((ROOT / "analysis/map_dynamic_prices_hotspots.html").read_bytes())
 make("distance.html", "dist", 0, 5, .25)
 
 
