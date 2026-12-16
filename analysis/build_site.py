@@ -73,6 +73,7 @@ make("distance.html", "dist", 0, 5, .25)
 
 
 IMG = DOCS / "img"; IMG.mkdir(exist_ok=True)
+(IMG / "hero.png").write_bytes((ROOT / "analysis/hero.png").read_bytes())  # title skyline, from our slides
 BLUE, ORANGE = "#0173b2", "#de8f05"  # seaborn colorblind palette
 
 def save_chart(axis, filename, title, xlabel, ylabel=""):
